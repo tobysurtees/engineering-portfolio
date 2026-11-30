@@ -243,3 +243,26 @@ figure a[href*="assets/"]{cursor:zoom-in}
 .overview-media .hero-photo{display:block;width:100%;height:auto;aspect-ratio:auto;max-height:none;object-fit:initial;background:transparent}
 @media(max-width:700px){.adaptive-gallery .span-third{grid-column:span 3}}
 @media(max-width:440px){.adaptive-gallery .span-third,.adaptive-gallery .span-half{grid-column:1/-1}}
+
+
+/* V16: compact three-column galleries; only explicit engineering drawings span. */
+.gallery.adaptive-gallery,.project-section details[open] .gallery.adaptive-gallery{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.adaptive-gallery figure,.adaptive-gallery .span-third,.adaptive-gallery .span-half,.adaptive-gallery .single-gallery-image{grid-column:span 1;max-width:min(100%,var(--natural-max,100%));width:100%}
+.adaptive-gallery .span-full{grid-column:1/-1;max-width:min(100%,var(--natural-max,100%))}
+.adaptive-gallery figure:has(img[src$="treehouse-track-under.jpg"]){max-width:min(100%,230px)}
+.adaptive-gallery figure:has(img[src$="switch-plate-cad.jpg"]){max-width:80%}
+.adaptive-gallery figure:has(img[src$="capsule-cad.jpg"]){max-width:min(100%,210px)}
+.adaptive-gallery figure:has(img[src$="sleigh-build-rear.jpg"]),.adaptive-gallery figure:has(img[src$="leaves-second.jpg"]){max-width:min(100%,230px)}
+.adaptive-gallery figure:has(img[src$="flipbook-installed.jpg"]){max-width:min(100%,210px)}
+.adaptive-gallery figure:has(img[src$="flipbook-rear.jpg"]){max-width:min(100%,230px)}
+.adaptive-gallery figure:has(img[src$="m02-crop.jpg"]){max-width:min(100%,260px)}
+#project-ir .card-media,#project-rotary .card-media{aspect-ratio:16/9;background:var(--panel)}
+#project-ir .card-media img,#project-rotary .card-media img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain;object-position:center}
+.overview-media:has(img[src$="ir-installed-detail-public.jpg"]){max-width:320px;justify-self:center;width:100%}
+/* Crop only the overview, not the thumbnail or full-size lightbox source. */
+.overview-media:has(img[src$="rotary-installed-switch-public.jpg"]){width:90%;justify-self:center}
+.overview-media:has(img[src$="rotary-installed-switch-public.jpg"])>a{aspect-ratio:1.65;overflow:hidden}
+.overview-media img[src$="rotary-installed-switch-public.jpg"]{height:100%;width:100%;aspect-ratio:auto;object-fit:cover;object-position:right center}
+@media(min-width:701px){.adaptive-gallery.capsule-gallery figure:first-child{grid-row:span 2}}
+@media(max-width:700px){.gallery.adaptive-gallery,.project-section details[open] .gallery.adaptive-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.adaptive-gallery .span-third,.adaptive-gallery .span-half,.adaptive-gallery .single-gallery-image{grid-column:span 1}.adaptive-gallery .span-full{grid-column:1/-1}}
+@media(max-width:440px){.gallery.adaptive-gallery,.project-section details[open] .gallery.adaptive-gallery{grid-template-columns:minmax(0,1fr)}.adaptive-gallery figure,.adaptive-gallery .span-third,.adaptive-gallery .span-half,.adaptive-gallery .single-gallery-image{grid-column:1/-1}}
