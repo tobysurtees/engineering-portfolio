@@ -253,8 +253,6 @@ figure a[href*="assets/"]{cursor:zoom-in}
 .adaptive-gallery figure:has(img[src$="switch-plate-cad.jpg"]){max-width:80%}
 .adaptive-gallery figure:has(img[src$="capsule-cad.jpg"]){max-width:min(100%,210px)}
 .adaptive-gallery figure:has(img[src$="sleigh-build-rear.jpg"]),.adaptive-gallery figure:has(img[src$="leaves-second.jpg"]){max-width:min(100%,230px)}
-.adaptive-gallery figure:has(img[src$="flipbook-installed.jpg"]){max-width:min(100%,210px);justify-self:end}
-.adaptive-gallery figure:has(img[src$="flipbook-rear.jpg"]){max-width:min(100%,230px);justify-self:start}
 .adaptive-gallery figure:has(img[src$="m02-crop.jpg"]){max-width:min(100%,260px)}
 #project-ir .card-media,#project-rotary .card-media{aspect-ratio:16/9;background:var(--panel)}
 #project-ir .card-media img,#project-rotary .card-media img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain;object-position:center}
@@ -266,3 +264,8 @@ figure a[href*="assets/"]{cursor:zoom-in}
 @media(min-width:701px){.adaptive-gallery.capsule-gallery figure:first-child{grid-row:span 2}}
 @media(max-width:700px){.gallery.adaptive-gallery,.project-section details[open] .gallery.adaptive-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.adaptive-gallery .span-third,.adaptive-gallery .span-half,.adaptive-gallery .single-gallery-image{grid-column:span 1}.adaptive-gallery .span-full{grid-column:1/-1}}
 @media(max-width:440px){.gallery.adaptive-gallery,.project-section details[open] .gallery.adaptive-gallery{grid-template-columns:minmax(0,1fr)}.adaptive-gallery figure,.adaptive-gallery .span-third,.adaptive-gallery .span-half,.adaptive-gallery .single-gallery-image{grid-column:1/-1}}
+
+/* V16b: flipbook portrait pair is a compact, left-aligned nested row. */
+#flipbook .flipbook-portrait-pair{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,964fr) minmax(0,1275fr);gap:18px;width:100%;max-width:421.898px;align-items:start;justify-self:start;min-width:0}
+#flipbook .flipbook-portrait-pair figure{grid-column:auto;width:100%;max-width:100%;justify-self:start;min-width:0}
+@media(max-width:440px){#flipbook .flipbook-portrait-pair{gap:12px}}
